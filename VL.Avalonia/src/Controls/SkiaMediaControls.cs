@@ -3,7 +3,6 @@ using Stride.Core.Mathematics;
 using VL.Avalonia.Skia;
 using VL.Core;
 using VL.Core.Import;
-using VL.Lib.IO.Notifications;
 using VL.Lib.Mathematics;
 using VL.Skia;
 
@@ -112,73 +111,10 @@ namespace VL.Avalonia.Controls
     }
 
     [ProcessNode(Name = "SkiaLayerControl")]
-    public partial class SkiaLayerControlWrapper
-        : SkiaMediaControlWrapperBase<SkiaLayerControl>,
-            IDisposable
+    public partial class SkiaLayerControlWrapper : SkiaMediaControlWrapperBase<SkiaLayerControl>
     {
         [Fragment]
         public SkiaLayerControlWrapper([Pin(Visibility = VL.Model.PinVisibility.Hidden)] NodeContext nodeContext) : base(nodeContext) { }
-
-        private IDisposable? _notificationsSubscriptions;
-        private Optional<IObservable<INotification>> _notificationsSource;
-
-        [Fragment(Order = PinOrder.Main)]
-        public void SetNotificationsSource(
-            [Pin(Visibility = Model.PinVisibility.Optional)]
-                Optional<IObservable<INotification>> notificationsSource
-        )
-        {
-            if (notificationsSource.HasValue)
-            {
-                if (notificationsSource.Value.Equals(_notificationsSource.Value))
-                    return;
-
-                _notificationsSubscriptions?.Dispose();
-
-                _notificationsSource = notificationsSource;
-
-                _notificationsSubscriptions = _notificationsSource.Value.Subscribe(notification =>
-                    NotifyLayer(notification)
-                );
-            }
-            else
-            {
-                _notificationsSubscriptions?.Dispose();
-
-                _notificationsSource = default;
-            }
-        }
-
-        /// <summary>
-        /// Forwards a host notification (positions in the host's pixels) to the layer, with the geometry
-        /// the layer was last rendered with.
-        /// </summary>
-        internal bool NotifyLayer(INotification notification)
-        {
-            if (_layer.Value is not { } layer)
-                return false;
-
-            if (GetHostRenderInfo() is { } info)
-                return layer.Notify(notification, info.ApplyTo(CallerInfo.Default));
-
-            // Not rendered yet: there's no geometry to map positions into the layer's space.
-            return notification is not NotificationWithPosition
-                && layer.Notify(notification, CallerInfo.Default);
-        }
-
-        private SkiaLayerRenderInfo? GetHostRenderInfo()
-        {
-            if (
-                _output.RenderInfo is not { } info
-                || global::Avalonia.Controls.TopLevel.GetTopLevel(_output) is not { } topLevel
-            )
-                return null;
-
-            // The snapshot is relative to the Avalonia surface; the host places that surface at the
-            // top level's screen origin.
-            var origin = global::Avalonia.VisualExtensions.PointToScreen(topLevel, new global::Avalonia.Point());
-            return info.Translate(origin.X, origin.Y);
-        }
 
         protected Optional<ILayer> _layer;
 
@@ -225,11 +161,6 @@ namespace VL.Avalonia.Controls
 
                 _layerBounds = layerBounds;
             }
-        }
-
-        public void Dispose()
-        {
-            _notificationsSubscriptions?.Dispose();
         }
     }
 }

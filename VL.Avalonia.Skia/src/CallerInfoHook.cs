@@ -6,6 +6,7 @@ using RectangleF = Stride.Core.Mathematics.RectangleF;
 
 namespace VL.Avalonia.Skia
 {
+    [Obsolete("SkiaLayerControl now passes its own input to the layer, with the geometry it renders the layer with. Connect the layer directly.")]
     [ProcessNode(HasStateOutput = true, FragmentSelection = FragmentSelection.Explicit)]
     public class CallerInfoHook : LinkedLayerBase, IDisposable, ILayer
     {

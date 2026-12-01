@@ -16,17 +16,6 @@ namespace VL.Avalonia.Skia
         public static SkiaLayerRenderInfo Create(SKMatrix totalMatrix, SKRect layerRect, float scaling)
             => new(totalMatrix, totalMatrix.MapRect(layerRect), scaling);
 
-        /// <summary>
-        /// Moves the device pixel space by (<paramref name="dx"/>, <paramref name="dy"/>),
-        /// e.g. from the Avalonia surface into the host's pixel space.
-        /// </summary>
-        public SkiaLayerRenderInfo Translate(float dx, float dy)
-        {
-            var viewportBounds = ViewportBounds;
-            viewportBounds.Offset(dx, dy);
-            return new(Transformation.PostConcat(SKMatrix.CreateTranslation(dx, dy)), viewportBounds, Scaling);
-        }
-
         public CallerInfo ApplyTo(CallerInfo caller)
             => caller with
             {

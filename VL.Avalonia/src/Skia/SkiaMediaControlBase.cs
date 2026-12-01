@@ -71,7 +71,7 @@ namespace VL.Avalonia.Skia
         }
     }
 
-    public class SkiaLayerControl : SkiaMediaControlBase
+    public partial class SkiaLayerControl : SkiaMediaControlBase
     {
         private ILayer? layer;
         private RectangleF? layerBounds;
@@ -81,6 +81,8 @@ namespace VL.Avalonia.Skia
         public SkiaLayerControl()
         {
             onRendered = info => Volatile.Write(ref renderInfo, info);
+            // The layer receives keyboard input only while the control has focus.
+            Focusable = true;
         }
 
         /// <summary>
@@ -94,6 +96,9 @@ namespace VL.Avalonia.Skia
             get => layer;
             set
             {
+                if (!ReferenceEquals(layer, value))
+                    EndInput(layer);
+
                 layer = value;
                 InvalidateVisual();
             }
@@ -129,6 +134,7 @@ namespace VL.Avalonia.Skia
         protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
         {
             base.OnDetachedFromVisualTree(e);
+            EndInput(layer);
             Volatile.Write(ref renderInfo, null);
         }
     }

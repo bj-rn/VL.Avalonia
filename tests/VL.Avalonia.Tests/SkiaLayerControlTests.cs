@@ -137,42 +137,6 @@ public class SkiaLayerControlTests
     }
 
     [AvaloniaFact]
-    public void Notifications_reach_the_layer_in_the_space_it_was_rendered_in()
-    {
-        var layer = new RecordingLayer();
-        var node = new SkiaLayerControlWrapper(NoContext);
-        node.SetLayer(new Optional<ILayer>(layer));
-        node.SetLayerBounds(new RectangleF(0, 0, 10, 5));
-        node.SetSizeMode(SizeMode.FitIn);
-        var window = Host(node.Output, 50, 30, 100, 50);
-        RenderControl(node.Output, 50, 30);
-
-        node.NotifyLayer(new MouseDownNotification(new Vector2(100, 55), new Vector2(400, 300), MouseButtons.Left, Keys.None, null!));
-
-        var (_, caller) = Assert.Single(layer.Notified);
-        AssertPoint(new SKPoint(5, 2.5f), Map(caller, 100, 55));
-        AssertRect(SKRect.Create(0, 0, 10, 5), AreaOf(caller));
-
-        window.Close();
-        node.Dispose();
-    }
-
-    [AvaloniaFact]
-    public void Before_the_first_render_only_notifications_without_position_are_forwarded()
-    {
-        var layer = new RecordingLayer();
-        var node = new SkiaLayerControlWrapper(NoContext);
-        node.SetLayer(new Optional<ILayer>(layer));
-
-        node.NotifyLayer(new MouseDownNotification(new Vector2(100, 55), new Vector2(400, 300), MouseButtons.Left, Keys.None, null!));
-        node.NotifyLayer(new KeyDownNotification(Keys.A, Keys.None, null!));
-
-        Assert.IsType<KeyDownNotification>(Assert.Single(layer.Notified).Notification);
-
-        node.Dispose();
-    }
-
-    [AvaloniaFact]
     public void Detaching_the_control_forgets_the_rendered_geometry()
     {
         var node = new SkiaLayerControlWrapper(NoContext);
@@ -189,17 +153,6 @@ public class SkiaLayerControlTests
         node.Dispose();
     }
 
-    [Fact]
-    public void Render_info_translates_into_the_host_pixel_space()
-    {
-        var info = SkiaLayerRenderInfo.Create(SKMatrix.CreateScale(2, 2), SKRect.Create(0, 0, 10, 5), 2)
-            .Translate(100, 50);
-
-        Assert.Equal(SKRect.Create(100, 50, 20, 10), info.ViewportBounds);
-        Assert.Equal(new SKPoint(110, 55), info.Transformation.MapPoint(5, 2.5f));
-        Assert.Equal(2, info.Scaling);
-    }
-
     private static void Render(ICustomDrawOperation op, float x, float y, float scaling)
     {
         using var bitmap = new SKBitmap(8, 8);
@@ -211,7 +164,7 @@ public class SkiaLayerControlTests
 
     // Runs the control's Render the way Avalonia's compositor would: on a canvas already translated to
     // the control's position.
-    private static void RenderControl(Visual control, float x, float y)
+    internal static void RenderControl(Visual control, float x, float y)
     {
         using var bitmap = new SKBitmap(8, 8);
         using var canvas = new SKCanvas(bitmap);
@@ -229,7 +182,7 @@ public class SkiaLayerControlTests
         control.Render(context);
     }
 
-    private static Window Host(Control control, double x, double y, double width, double height)
+    internal static Window Host(Control control, double x, double y, double width, double height)
     {
         control.Width = width;
         control.Height = height;
@@ -244,19 +197,19 @@ public class SkiaLayerControlTests
         return window;
     }
 
-    private static SKRect AreaOf(CallerInfo caller)
+    internal static SKRect AreaOf(CallerInfo caller)
     {
         Assert.True(caller.Transformation.TryInvert(out var inverse));
         return inverse.MapRect(caller.ViewportBounds);
     }
 
-    private static SKPoint Map(CallerInfo caller, float x, float y)
+    internal static SKPoint Map(CallerInfo caller, float x, float y)
     {
         Assert.True(caller.Transformation.TryInvert(out var inverse));
         return inverse.MapPoint(x, y);
     }
 
-    private static void AssertRect(SKRect expected, SKRect actual)
+    internal static void AssertRect(SKRect expected, SKRect actual)
     {
         Assert.Equal(expected.Left, actual.Left, Precision);
         Assert.Equal(expected.Top, actual.Top, Precision);
@@ -264,13 +217,13 @@ public class SkiaLayerControlTests
         Assert.Equal(expected.Bottom, actual.Bottom, Precision);
     }
 
-    private static void AssertPoint(SKPoint expected, SKPoint actual)
+    internal static void AssertPoint(SKPoint expected, SKPoint actual)
     {
         Assert.Equal(expected.X, actual.X, Precision);
         Assert.Equal(expected.Y, actual.Y, Precision);
     }
 
-    private sealed class RecordingLayer : ILayer
+    internal sealed class RecordingLayer : ILayer
     {
         public readonly List<CallerInfo> Rendered = new();
         public readonly List<(INotification Notification, CallerInfo Caller)> Notified = new();
