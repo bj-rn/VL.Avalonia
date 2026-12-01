@@ -3,18 +3,17 @@ using Stride.Core.Mathematics;
 using VL.Avalonia.Skia;
 using VL.Core;
 using VL.Core.Import;
-using VL.Lib.IO.Notifications;
 using VL.Lib.Mathematics;
 using VL.Skia;
 
 namespace VL.Avalonia.Controls
 {
     [ProcessNode]
-    public abstract class SkiaMediaControlWrapperBase<T> : ControlNodeBase<T>
+    public abstract class SkiaMediaControlNodeBase<T> : ControlNodeBase<T>
         where T : SkiaMediaControlBase, new()
     {
         [Fragment]
-        public SkiaMediaControlWrapperBase([Pin(Visibility = VL.Model.PinVisibility.Hidden)] NodeContext nodeContext) : base(nodeContext) { }
+        public SkiaMediaControlNodeBase([Pin(Visibility = VL.Model.PinVisibility.Hidden)] NodeContext nodeContext) : base(nodeContext) { }
 
         protected Optional<SizeMode> _mode;
 
@@ -58,10 +57,10 @@ namespace VL.Avalonia.Controls
     }
 
     [ProcessNode(Name = "SkiaImageControl")]
-    public partial class SkiaImageControlWrapper : SkiaMediaControlWrapperBase<SkiaImageControl>
+    public partial class SkiaImageControlNode : SkiaMediaControlNodeBase<SkiaImageControl>
     {
         [Fragment]
-        public SkiaImageControlWrapper([Pin(Visibility = VL.Model.PinVisibility.Hidden)] NodeContext nodeContext) : base(nodeContext) { }
+        public SkiaImageControlNode([Pin(Visibility = VL.Model.PinVisibility.Hidden)] NodeContext nodeContext) : base(nodeContext) { }
 
         protected Optional<SKImage> _image;
 
@@ -85,10 +84,10 @@ namespace VL.Avalonia.Controls
     }
 
     [ProcessNode(Name = "SkiaPictureControl")]
-    public partial class SkiaPictureControlWrapper : SkiaMediaControlWrapperBase<SkiaPictureControl>
+    public partial class SkiaPictureControlNode : SkiaMediaControlNodeBase<SkiaPictureControl>
     {
         [Fragment]
-        public SkiaPictureControlWrapper([Pin(Visibility = VL.Model.PinVisibility.Hidden)] NodeContext nodeContext) : base(nodeContext) { }
+        public SkiaPictureControlNode([Pin(Visibility = VL.Model.PinVisibility.Hidden)] NodeContext nodeContext) : base(nodeContext) { }
 
         protected Optional<SKPicture> _picture;
 
@@ -112,63 +111,10 @@ namespace VL.Avalonia.Controls
     }
 
     [ProcessNode(Name = "SkiaLayerControl")]
-    public partial class SkiaLayerControlWrapper
-        : SkiaMediaControlWrapperBase<SkiaLayerControl>,
-            IDisposable
+    public partial class SkiaLayerControlNode : SkiaMediaControlNodeBase<SkiaLayerControl>
     {
         [Fragment]
-        public SkiaLayerControlWrapper([Pin(Visibility = VL.Model.PinVisibility.Hidden)] NodeContext nodeContext) : base(nodeContext) { }
-
-        private IDisposable? _notificationsSubscriptions;
-        private Optional<IObservable<INotification>> _notificationsSource;
-
-        [Fragment(Order = PinOrder.Main)]
-        public void SetNotificationsSource(
-            [Pin(Visibility = Model.PinVisibility.Optional)]
-                Optional<IObservable<INotification>> notificationsSource
-        )
-        {
-            if (notificationsSource.HasValue)
-            {
-                if (notificationsSource.Value.Equals(_notificationsSource.Value))
-                    return;
-
-                _notificationsSubscriptions?.Dispose();
-
-                _notificationsSource = notificationsSource;
-
-                _notificationsSubscriptions = _notificationsSource.Value.Subscribe(notification =>
-                    _layer.Value?.Notify(notification, _callerInfo.Value ?? CallerInfo.Default)
-                );
-            }
-            else
-            {
-                _notificationsSubscriptions?.Dispose();
-
-                _notificationsSource = default;
-            }
-        }
-
-        private Optional<CallerInfo> _callerInfo;
-
-        [Fragment(Order = PinOrder.Main)]
-        public void SetCallerInfo(
-            [Pin(Visibility = Model.PinVisibility.Optional)] Optional<CallerInfo> callerInfo
-        )
-        {
-            if (callerInfo != _callerInfo)
-            {
-                if (callerInfo.HasValue)
-                {
-                    _callerInfo = callerInfo.Value;
-                }
-                else
-                {
-                    _callerInfo = default;
-                }
-                _callerInfo = callerInfo;
-            }
-        }
+        public SkiaLayerControlNode([Pin(Visibility = VL.Model.PinVisibility.Hidden)] NodeContext nodeContext) : base(nodeContext) { }
 
         protected Optional<ILayer> _layer;
 
@@ -188,6 +134,11 @@ namespace VL.Avalonia.Controls
 
                 _layer = layer;
             }
+
+            // VL layers draw immediate mode and can change without a new reference, while Avalonia only
+            // re-renders invalidated controls.
+            if (_output.Layer != null)
+                _output.InvalidateVisual();
         }
 
         protected Optional<RectangleF> _layerBounds;
@@ -210,11 +161,6 @@ namespace VL.Avalonia.Controls
 
                 _layerBounds = layerBounds;
             }
-        }
-
-        public void Dispose()
-        {
-            _notificationsSubscriptions?.Dispose();
         }
     }
 }

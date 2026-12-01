@@ -94,7 +94,7 @@ public class SkiaDrawingOperationTests : IDisposable
         Assert.True(_canvas.TotalMatrix.IsIdentity);
     }
 
-    private static ImmediateDrawingContext CreateContext(SKCanvas canvas)
+    internal static ImmediateDrawingContext CreateContext(SKCanvas canvas)
     {
         var impl = DispatchProxy.Create<IDrawingContextImpl, DrawingContextProxy>();
         ((DrawingContextProxy)(object)impl).Feature = new FakeLease(canvas);
@@ -126,7 +126,7 @@ public class SkiaDrawingOperationTests : IDisposable
         }
     }
 
-    private sealed class FakeLease(SKCanvas canvas) : ISkiaSharpApiLeaseFeature, ISkiaSharpApiLease
+    internal sealed class FakeLease(SKCanvas canvas) : ISkiaSharpApiLeaseFeature, ISkiaSharpApiLease
     {
         public ISkiaSharpApiLease Lease() => this;
         public SKCanvas SkCanvas => canvas;

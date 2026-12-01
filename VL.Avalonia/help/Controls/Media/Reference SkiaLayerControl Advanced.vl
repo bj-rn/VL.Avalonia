@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Document xmlns:p="property" xmlns:r="reflection" Id="KntuNEIaAgWMEIP1bgFAKU" LanguageVersion="2025.7.1-0142-gabf274b680" Version="0.128">
-  <NugetDependency Id="Ot7vXDEqh1dN0UsIHsH4U7" Location="VL.CoreLib" Version="2025.7.1-0142-gabf274b680" />
+<Document xmlns:p="property" xmlns:r="reflection" Id="KntuNEIaAgWMEIP1bgFAKU" LanguageVersion="2025.7.4" Version="0.128">
+  <NugetDependency Id="Ot7vXDEqh1dN0UsIHsH4U7" Location="VL.CoreLib" Version="2025.7.4" />
   <Patch Id="LPQUwJLLlOYLXskhc7Jdh3">
     <Canvas Id="IHBvRxhWlXkM79FL00Nths" DefaultCategory="Main" CanvasType="FullCategory" />
     <!--
@@ -21,14 +21,14 @@
               <Choice Kind="ProcessAppFlag" Name="Renderer" />
             </p:NodeReference>
             <Pin Id="EMAaVQMVNf2MIIhNQanTL4" Name="Node Context" Kind="InputPin" IsHidden="true" />
-            <Pin Id="IP7Iro64gNDNN8POA18lhR" Name="Bounds" Kind="InputPin" DefaultValue="1392, 370, 774, 895" IsHidden="true" />
+            <Pin Id="IP7Iro64gNDNN8POA18lhR" Name="Bounds" Kind="InputPin" DefaultValue="1001, 129, 774, 574" IsHidden="true" />
             <Pin Id="OhUk0lcXRfZPS1pGZZQXFi" Name="Save Bounds" Kind="InputPin" IsHidden="true" />
             <Pin Id="Crih6r1mjYkP4zxje5Ginm" Name="Bound to Document" Kind="InputPin" IsHidden="true" />
             <Pin Id="EyUbJWQNM3mPPTWltTE2st" Name="Dialog If Document Changed" Kind="InputPin" IsHidden="true" />
             <Pin Id="OA91spAsUUiNizxn9K67jq" Name="Always On Top" Kind="InputPin" IsHidden="true" />
             <Pin Id="KFGKiXdX6n8Mi3RlnQOvaT" Name="Extend Into Title Bar" Kind="InputPin" IsHidden="true" />
             <Pin Id="M6faqG3yVBXL3Y6DctNIuZ" Name="Input" Kind="InputPin" />
-            <Pin Id="OnlY7pJYxdHOvfcPHZUOhU" Name="Title" Kind="InputPin" />
+            <Pin Id="OnlY7pJYxdHOvfcPHZUOhU" Name="Title" Kind="InputPin" DefaultValue="Skia" />
             <Pin Id="PnA5mUHBRptNBKJnX7tcYJ" Name="Title Bar Interaction Width" Kind="InputPin" IsHidden="true" />
             <Pin Id="P2HKmBXloIULmSRi3upN8U" Name="Color" Kind="InputPin" />
             <Pin Id="NNLsWi94W0ANq4QYsXFHg0" Name="Clear" Kind="InputPin" />
@@ -53,6 +53,7 @@
             <Pin Id="U8X0y8xcRYKOArxsjTGMV7" Name="Requested Theme Variant" Kind="InputPin" />
             <Pin Id="RIfFfNlICbNLof9hiZrdjK" Name="Output" Kind="StateOutputPin" />
             <Pin Id="MzBXMFWt5rnPyrGT7Y1IAV" Name="Scaling Factor" Kind="InputPin" IsHidden="true" />
+            <Pin Id="NSeFXP9qd1gOQIqVw20sdZ" Name="Compensate Render Offset" Kind="InputPin" IsHidden="true" />
           </Node>
           <Node Bounds="406,620,69,19" Id="GywNa8jtXK9MpurCZg3Ult">
             <p:NodeReference LastCategoryFullName="Avalonia.Themes.Variants" LastDependency="VL.Avalonia.vl">
@@ -78,26 +79,28 @@
               </CategoryReference>
               <Choice Kind="ProcessAppFlag" Name="Grid" />
             </p:NodeReference>
+            <Pin Id="VSkSad9nmZsQYmjBjN4bq9" Name="Node Context" Kind="InputPin" IsHidden="true" />
             <Pin Id="TGaok5fEPzFPJ1BwEp0YEC" Name="Children" Kind="InputPin" />
             <Pin Id="H99Ad8oZIfyOOXahIQ3DO7" Name="Style" Kind="InputPin" />
-            <Pin Id="L21LApOHcwpOjwzk7C6uMT" Name="Classes" Kind="InputPin" IsHidden="true" />
-            <Pin Id="GzGud4pMRGnPW6e6j1pZfk" Name="Name" Kind="InputPin" IsHidden="true" />
-            <Pin Id="OTRYP5A99K2QA8n2SllBsT" Name="Transitions" Kind="InputPin" IsHidden="true" />
-            <Pin Id="L7mvTwEzoPZLJi598jVdY3" Name="Render Transform" Kind="InputPin" IsHidden="true" />
-            <Pin Id="NLK7BrxRBy5MldDy9kX4zJ" Name="Focus Adorner" Kind="InputPin" IsHidden="true" />
-            <Pin Id="AyZgcsAS7J5PmGs6PoU64J" Name="Context Menu" Kind="InputPin" IsHidden="true" />
-            <Pin Id="IUfhQ72B1xXLs0F8XDMwXL" Name="Context Flyout" Kind="InputPin" IsHidden="true" />
-            <Pin Id="AHFbuKNi0QVQLEE6lt3mQo" Name="Is Visible" Kind="InputPin" IsHidden="true" />
-            <Pin Id="UwVYBQ0yaUQLddSGVeB9gI" Name="Effect" Kind="InputPin" IsHidden="true" />
-            <Pin Id="VnK4lBuhPIkNuSS9oqMpWh" Name="Focusable" Kind="InputPin" IsHidden="true" />
-            <Pin Id="HZcek1FJZSiO51ym0VfFi8" Name="Background" Kind="InputPin" IsHidden="true" />
             <Pin Id="OTBwPBPnHP3MucEsdvzmTw" Name="Column Definitions" Kind="InputPin" />
             <Pin Id="HyxrwKbRYnJPEbby4q8H4Y" Name="Row Definitions" Kind="InputPin" />
             <Pin Id="J3ownK7QtMDOy8dLJ91tZ4" Name="Output" Kind="OutputPin" />
-            <Pin Id="DfanQRoPnVpNzHh3gtD9B6" Name="Show Grid Lines" Kind="InputPin" IsHidden="true" />
+            <Pin Id="L21LApOHcwpOjwzk7C6uMT" Name="Classes" Kind="InputPin" IsHidden="true" />
+            <Pin Id="GzGud4pMRGnPW6e6j1pZfk" Name="Name" Kind="InputPin" IsHidden="true" />
+            <Pin Id="HZcek1FJZSiO51ym0VfFi8" Name="Background" Kind="InputPin" IsHidden="true" />
+            <Pin Id="OTRYP5A99K2QA8n2SllBsT" Name="Transitions" Kind="InputPin" IsHidden="true" />
+            <Pin Id="P73VelRHyFYNvjNed2yAel" Name="Margin" Kind="InputPin" IsHidden="true" />
             <Pin Id="DMDAM6SPAUPQLztDh87Ac2" Name="Horizontal Alignment" Kind="InputPin" IsHidden="true" />
             <Pin Id="U4JFh6oifovPtUIz3kuHsO" Name="Vertical Alignment" Kind="InputPin" IsHidden="true" />
-            <Pin Id="KcneYiXvXJAMX6UlzJJwqR" Name="Z Index" Kind="InputPin" IsHidden="true" />
+            <Pin Id="NLK7BrxRBy5MldDy9kX4zJ" Name="Focus Adorner" Kind="InputPin" IsHidden="true" />
+            <Pin Id="AyZgcsAS7J5PmGs6PoU64J" Name="Context Menu" Kind="InputPin" IsHidden="true" />
+            <Pin Id="IUfhQ72B1xXLs0F8XDMwXL" Name="Context Flyout" Kind="InputPin" IsHidden="true" />
+            <Pin Id="DfanQRoPnVpNzHh3gtD9B6" Name="Show Grid Lines" Kind="InputPin" IsHidden="true" />
+            <Pin Id="L7mvTwEzoPZLJi598jVdY3" Name="Render Transform" Kind="InputPin" IsHidden="true" />
+            <Pin Id="AHFbuKNi0QVQLEE6lt3mQo" Name="Is Visible" Kind="InputPin" IsHidden="true" />
+            <Pin Id="UwVYBQ0yaUQLddSGVeB9gI" Name="Effect" Kind="InputPin" IsHidden="true" />
+            <Pin Id="VnK4lBuhPIkNuSS9oqMpWh" Name="Focusable" Kind="InputPin" IsHidden="true" />
+            <Pin Id="StOXo9S6rmyLxhiJxw013A" Name="Cursor" Kind="InputPin" IsHidden="true" />
             <Pin Id="DaUfXBRmvCRL7gzLRaUoFv" Name="Is Enabled" Kind="InputPin" IsHidden="true" />
           </Node>
           <Node Bounds="352,431,62,19" Id="MPstbikhOLuPxci6PwnEA7">
@@ -163,8 +166,8 @@
               <Choice Kind="OperationCallFlag" Name="BoundsDIP" />
             </p:NodeReference>
             <Pin Id="JQx0MdTrvaKOqmHlZjGIbR" Name="Input" Kind="StateInputPin" />
-            <Pin Id="NXmv4PLcmZyMosVEUzeUT8" Name="Dip" Kind="InputPin" />
             <Pin Id="Q2tUr6lNFHSN5maA15cCsX" Name="Result" Kind="OutputPin" />
+            <Pin Id="S0MWmYBiimGNwYChjZ6kaK" Name="Scaling" Kind="InputPin" />
           </Node>
           <Pad Id="QFKFKXVKhCtMSbkoYd8LTg" Comment="" Bounds="860,511,260,193" ShowValueBox="true" isIOBox="true" />
           <Node Bounds="332,320,125,19" Id="RnIQHpVSfzRQcJ9PkGhar9">
@@ -172,30 +175,30 @@
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="SkiaLayerControl" />
             </p:NodeReference>
-            <Pin Id="LnlzP7opzBgQFRDyULmQvd" Name="Notifications Source" Kind="InputPin" />
-            <Pin Id="NiwRnL733vyMVGlmjSZkYx" Name="Caller Info" Kind="InputPin" />
+            <Pin Id="C2CFbDQDzj8QLa8CdCps8F" Name="Node Context" Kind="InputPin" IsHidden="true" />
             <Pin Id="NtPPqaB4IInMjnvReNY7PR" Name="Layer" Kind="InputPin" />
             <Pin Id="MGwARUDcWs5Mf7koLtXM3F" Name="Style" Kind="InputPin" />
+            <Pin Id="R3BEFiuXLlBOvtgqZ1cyE0" Name="Layer Bounds" Kind="InputPin" />
             <Pin Id="LUBn4L61eXkMyQ0q1tLr9a" Name="Classes" Kind="InputPin" IsHidden="true" />
             <Pin Id="S8z16VeqpTbPTUVJWd5jKJ" Name="Name" Kind="InputPin" IsHidden="true" />
-            <Pin Id="R3BEFiuXLlBOvtgqZ1cyE0" Name="Layer Bounds" Kind="InputPin" />
             <Pin Id="IqwdkYN8tApQI8zfWgFWtw" Name="Transitions" Kind="InputPin" IsHidden="true" />
-            <Pin Id="FM72u4l5It8NoUfmfm5gYC" Name="Render Transform" Kind="InputPin" IsHidden="true" />
+            <Pin Id="F99UuqgN4bBPKO8NCBS2h8" Name="Margin" Kind="InputPin" IsHidden="true" />
+            <Pin Id="KN2N35YsKDiOlmC4AP8VKu" Name="Horizontal Alignment" Kind="InputPin" IsHidden="true" />
+            <Pin Id="SKUy9PbsP3NNfPbGbmiUAs" Name="Vertical Alignment" Kind="InputPin" IsHidden="true" />
             <Pin Id="GJAkRK0pb5cOz5A9ni3vDj" Name="Focus Adorner" Kind="InputPin" IsHidden="true" />
             <Pin Id="TVF5uUmSkJ0Pq8ZZ884OVu" Name="Context Menu" Kind="InputPin" IsHidden="true" />
             <Pin Id="RU7cnc9erSjPu5QNH7KUA5" Name="Context Flyout" Kind="InputPin" IsHidden="true" />
+            <Pin Id="FM72u4l5It8NoUfmfm5gYC" Name="Render Transform" Kind="InputPin" IsHidden="true" />
             <Pin Id="Ao0LaZlNcU3Pelj9zwYbcs" Name="Is Visible" Kind="InputPin" IsHidden="true" />
             <Pin Id="Ewj9JWCps84NetDYB2gs8p" Name="Effect" Kind="InputPin" IsHidden="true" />
             <Pin Id="MPoUAz1PBoeL9dx0u6xY3G" Name="Focusable" Kind="InputPin" IsHidden="true" />
+            <Pin Id="KEJrGXrztBiNZhBCcBAM64" Name="Cursor" Kind="InputPin" IsHidden="true" />
+            <Pin Id="FJXvE7fljkcQTip22GL9NB" Name="Is Enabled" Kind="InputPin" IsHidden="true" />
             <Pin Id="CaoOBRLCgAIL440AwdTcHD" Name="Mode" Kind="InputPin" />
             <Pin Id="FWztmLGSBonPO2tov0Rng1" Name="Output" Kind="OutputPin" />
             <Pin Id="DDtPwgUNZKnO8VkiVyAYrO" Name="Anchor" Kind="InputPin" />
-            <Pin Id="KN2N35YsKDiOlmC4AP8VKu" Name="Horizontal Alignment" Kind="InputPin" IsHidden="true" />
-            <Pin Id="SKUy9PbsP3NNfPbGbmiUAs" Name="Vertical Alignment" Kind="InputPin" IsHidden="true" />
-            <Pin Id="Nds3RY8SnC8M2nUQMVuKRi" Name="Z Index" Kind="InputPin" IsHidden="true" />
-            <Pin Id="FJXvE7fljkcQTip22GL9NB" Name="Is Enabled" Kind="InputPin" IsHidden="true" />
           </Node>
-          <Node Bounds="392,150,85,19" Id="Fvjlh5ZDLhLMnrziI9U54k">
+          <Node Bounds="332,160,85,19" Id="Fvjlh5ZDLhLMnrziI9U54k">
             <p:NodeReference LastCategoryFullName="Graphics.Skia.Layers" LastDependency="VL.Skia.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <CategoryReference Kind="Category" Name="Layers" NeedsToBeDirectParent="true" />
@@ -209,7 +212,7 @@
             <Pin Id="BveL4UyYb3uQGw74HN5t01" Name="Enabled" Kind="InputPin" />
             <Pin Id="NJ4EbITAC28MBhSfY6U4iz" Name="Output" Kind="OutputPin" />
           </Node>
-          <Pad Id="NLx9I30FTysLpQOx1astpo" Comment="Size" Bounds="414,100,35,28" ShowValueBox="true" isIOBox="true" Value="0.33, 0.33">
+          <Pad Id="NLx9I30FTysLpQOx1astpo" Comment="Size" Bounds="354,110,35,28" ShowValueBox="true" isIOBox="true" Value="0.33, 0.33">
             <p:TypeAnnotation LastCategoryFullName="2D" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="Vector2" />
             </p:TypeAnnotation>
@@ -225,7 +228,7 @@
             </p:TypeAnnotation>
           </Pad>
           <Pad Id="Nlw344xsu7dOlzQEJ9WfuI" SlotId="DhI9R2imHykQIx2x6wEuDi" Bounds="384,870" Value="-0.5, -0.5, 1, 1" />
-          <Pad Id="CZ2jH0PezwbPYGulpUCsTA" SlotId="DhI9R2imHykQIx2x6wEuDi" Bounds="479,261" Value="-0.5, -0.5, 1, 1" />
+          <Pad Id="CZ2jH0PezwbPYGulpUCsTA" SlotId="DhI9R2imHykQIx2x6wEuDi" Bounds="394,270" Value="-0.5, -0.5, 1, 1" />
           <Pad Id="OpUE4TRvXkDPzfS9zqCaG0" Comment="ClientBounds" Bounds="422,861,336,138" ShowValueBox="true" isIOBox="true" />
           <Node Bounds="312,740,85,19" Id="VZoJMGmwjx5P8dvB42c1Z6">
             <p:NodeReference LastCategoryFullName="Graphics.Skia" LastDependency="VL.Skia.vl">
@@ -240,16 +243,6 @@
             <Pin Id="LP9NPIomb29LRfhfpvfza0" Name="Enabled" Kind="InputPin" DefaultValue="True" />
             <Pin Id="SG0ZLzFjnGjOs2DxtGSecg" Name="Output" Kind="OutputPin" />
           </Node>
-          <Node Bounds="159,110,84,19" Id="FXqysbuosiYQCr8cZdw70u">
-            <p:NodeReference LastCategoryFullName="Avalonia.Avalonia.Skia" LastDependency="VL.Avalonia.Skia.vl">
-              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
-              <Choice Kind="ProcessAppFlag" Name="CallerInfoHook" />
-            </p:NodeReference>
-            <Pin Id="L8jtnSVjsicOd5mDABRwPI" Name="Output" Kind="StateOutputPin" />
-            <Pin Id="J2HS9Y7kvbvLv83mgs7gFj" Name="Notifications Source" Kind="OutputPin" />
-            <Pin Id="Em32lR4PZLZPX4dKOQ3NFq" Name="Caller Info" Kind="OutputPin" />
-            <Pin Id="OWMKbFsWwy3LwVth4OeEgy" Name="Input" Kind="InputPin" />
-          </Node>
           <Node Bounds="-236,210,50,26" Id="TpGXZYHHFBELCJVhKpYvm6">
             <p:NodeReference LastCategoryFullName="Graphics.Skia.Layer" LastDependency="VL.Skia.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
@@ -260,7 +253,7 @@
             <Pin Id="LTTTbVB3INPM9PdhQkTDuJ" Name="Output" Kind="StateOutputPin" />
             <Pin Id="SQAOFkFb0Z5OyaUiMyHIkI" Name="Bounds" Kind="OutputPin" />
           </Node>
-          <Node Bounds="392,200,125,19" Id="K2LRCbYCUghP830gMqZ3Qk">
+          <Node Bounds="332,210,125,19" Id="K2LRCbYCUghP830gMqZ3Qk">
             <p:NodeReference LastCategoryFullName="Graphics.Skia.Transform" LastDependency="VL.Skia.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="Camera" />
@@ -277,26 +270,6 @@
             <Pin Id="EpG4k0NHQgyNcPU1iiG40d" Name="Zoom" Kind="OutputPin" />
             <Pin Id="SZ81Im7tCuRL8eOGozVCNO" Name="Idle" Kind="OutputPin" />
           </Node>
-          <Node Bounds="233,240,104,26" Id="JhHTZLfShc9LprL2nyhCsC">
-            <p:NodeReference LastCategoryFullName="Avalonia.Avalonia.Skia.CallerInfoHook" LastDependency="VL.Avalonia.Skia.vl">
-              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
-              <FullNameCategoryReference ID="Avalonia.Avalonia.Skia.CallerInfoHook" />
-              <Choice Kind="OperationCallFlag" Name="NotificationsSource" />
-            </p:NodeReference>
-            <Pin Id="BMTbvP0hlElLuMahI3URj3" Name="Input" Kind="StateInputPin" />
-            <Pin Id="PpVHXWc0Me2LXOV0RC31XW" Name="Output" Kind="StateOutputPin" />
-            <Pin Id="INzV2EssESCP4NbNd1MBIr" Name="Notifications Source" Kind="OutputPin" />
-          </Node>
-          <Node Bounds="288,170,69,26" Id="HVNdKqZh02ePXDDXfv1d9o">
-            <p:NodeReference LastCategoryFullName="Avalonia.Avalonia.Skia.CallerInfoHook" LastDependency="VL.Avalonia.Skia.vl">
-              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
-              <FullNameCategoryReference ID="Avalonia.Avalonia.Skia.CallerInfoHook" />
-              <Choice Kind="OperationCallFlag" Name="CallerInfo" />
-            </p:NodeReference>
-            <Pin Id="SUeXTfWMiWFOnLGs5McHOf" Name="Input" Kind="StateInputPin" />
-            <Pin Id="V2kjIiFSyzpPoSTHxL9ZbF" Name="Output" Kind="StateOutputPin" />
-            <Pin Id="DQaR2cmP8xOLrEXXb1gwwr" Name="Caller Info" Kind="OutputPin" />
-          </Node>
           <Pad Id="UKqhHbHcdJ9N3zXvmyVqbY" Bounds="545,116,203,27" ShowValueBox="true" isIOBox="true" Value="Advanced usage.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
@@ -306,7 +279,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="Fogzd3rixUxNRQClZ1uhW3" Bounds="545,151,237,79" ShowValueBox="true" isIOBox="true" Value="When you have upstream input consumers, involves passing thorug skia context, you can do this with specially provided hook.">
+          <Pad Id="Fogzd3rixUxNRQClZ1uhW3" Bounds="545,151,237,79" ShowValueBox="true" isIOBox="true" Value="When you have upstream input consumers, involves passing thorug skia context, control does that for you.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -315,7 +288,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="NHALZ7s0SrdPWe8sqzNIz6" Bounds="91,77,203,27" ShowValueBox="true" isIOBox="true" Value="Special CallerInfoHook">
+          <Pad Id="NHALZ7s0SrdPWe8sqzNIz6" Bounds="53,58,338,33" ShowValueBox="true" isIOBox="true" Value="Special CallerInfoHook is DEPRICATED ">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -324,12 +297,44 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="NeGPbt87RzmNLByqmlsizj" Bounds="15,183,237,41" ShowValueBox="true" isIOBox="true" Value="Used if you want skia interactive elements, like camera or buttons &gt;&gt;&gt;    ">
+          <Pad Id="NeGPbt87RzmNLByqmlsizj" Bounds="25,212,237,41" ShowValueBox="true" isIOBox="true" Value="Used if you want skia interactive elements, like camera or buttons &gt;&gt;&gt;    ">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
             <p:ValueBoxSettings>
               <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="150,100,108,80" Id="BFoNiqSvHPeOwMbR6p1sG3">
+            <p:NodeReference LastCategoryFullName="Control" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="StatefulRegion" Name="Region (Stateful)" Fixed="true" />
+              <CategoryReference Kind="Category" Name="Control" />
+              <Choice Kind="ProcessAppFlag" Name="Comment" />
+            </p:NodeReference>
+            <Patch Id="F4CZ7AYAuonPTexhAWagK0" ManuallySortedPins="true">
+              <Patch Id="Gp4kNzfB8jOPN2W9vqGZzo" Name="Create" ManuallySortedPins="true" />
+              <Patch Id="KhpWuAutcglOPNe5ifEEDA" Name="Update" ManuallySortedPins="true" />
+              <Patch Id="HeFpcNeb0vyNVExANoxivH" Name="Dispose" ManuallySortedPins="true" />
+              <Node Bounds="162,132,84,19" Id="FXqysbuosiYQCr8cZdw70u">
+                <p:NodeReference LastCategoryFullName="Avalonia.Avalonia.Skia" LastDependency="VL.Avalonia.Skia.vl">
+                  <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+                  <Choice Kind="ProcessAppFlag" Name="CallerInfoHook" />
+                </p:NodeReference>
+                <Pin Id="L8jtnSVjsicOd5mDABRwPI" Name="Output" Kind="StateOutputPin" />
+                <Pin Id="J2HS9Y7kvbvLv83mgs7gFj" Name="Notifications Source" Kind="OutputPin" />
+                <Pin Id="Em32lR4PZLZPX4dKOQ3NFq" Name="Caller Info" Kind="OutputPin" />
+                <Pin Id="OWMKbFsWwy3LwVth4OeEgy" Name="Input" Kind="InputPin" />
+              </Node>
+            </Patch>
+            <Pin Id="RKkG2vLInCmLgMfYLPMrmA" Name="Node Context" Kind="InputPin" IsHidden="true" />
+          </Node>
+          <Pad Id="EWr9KBS5FlCMpqx3nWuib8" Bounds="265,118,60,59" ShowValueBox="true" isIOBox="true" Value="⚠️ ">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">24</p:fontsize>
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
@@ -357,19 +362,14 @@
         <Link Id="VCGhSxE4eB4NrZWMuSwqTV" Ids="LVCVyIOVar8Nmdj6RdgUeq,Nlw344xsu7dOlzQEJ9WfuI" />
         <Link Id="SFwIyVq7QaNLSJVzmtwrMl" Ids="LVCVyIOVar8Nmdj6RdgUeq,OpUE4TRvXkDPzfS9zqCaG0" />
         <Link Id="Snwt0bxA4AwLHYdXz0IeGH" Ids="SG0ZLzFjnGjOs2DxtGSecg,M6faqG3yVBXL3Y6DctNIuZ" />
-        <Link Id="PfpQIGnhhEoOuhBOr48jXw" Ids="L8jtnSVjsicOd5mDABRwPI,NAJ4lg0HBMZPVBQ3j640os" />
         <Link Id="VO2yuL1T7WxOtRoBuyR1It" Ids="RIfFfNlICbNLof9hiZrdjK,FvUtwUzZZGMOUCngiigzW2" />
         <Link Id="R3LmeK9D4enPmpVo1NVCtD" Ids="CZ2jH0PezwbPYGulpUCsTA,R3BEFiuXLlBOvtgqZ1cyE0" />
         <Link Id="JdyOPNGmxZqPgsAe5zVM4L" Ids="NJ4EbITAC28MBhSfY6U4iz,Fk9GAKCWyuwPa0XNJEQ3YB" />
         <Link Id="QREFjVRsEUXLNmfbxet3sv" Ids="EZFyLo36KTtQXVEX4D1kYb,NtPPqaB4IInMjnvReNY7PR" />
-        <Link Id="DJ0oIiLFSThLROJrn1MBZV" Ids="L8jtnSVjsicOd5mDABRwPI,BMTbvP0hlElLuMahI3URj3" />
-        <Link Id="NaHK9Bx39HxN6gQKek2kST" Ids="INzV2EssESCP4NbNd1MBIr,LnlzP7opzBgQFRDyULmQvd" />
-        <Link Id="QDxP6V8F73SQPAU5Ru8xmU" Ids="L8jtnSVjsicOd5mDABRwPI,SUeXTfWMiWFOnLGs5McHOf" />
-        <Link Id="JTbDCqEPqInOQeWqAq7xEd" Ids="DQaR2cmP8xOLrEXXb1gwwr,NiwRnL733vyMVGlmjSZkYx" />
       </Patch>
     </Node>
   </Patch>
-  <NugetDependency Id="HF5XBGKJyIxO2f8Jk3IKOc" Location="VL.Skia" Version="2025.7.1-0142-gabf274b680" />
+  <NugetDependency Id="HF5XBGKJyIxO2f8Jk3IKOc" Location="VL.Skia" Version="2025.7.4" />
   <NugetDependency Id="E6pDWWk4kMXNaTPH7M7Mur" Location="VL.Avalonia.Skia" Version="0.0.0" />
   <NugetDependency Id="Mxm6h5qpwdOMsjVxhVzJ6D" Location="VL.Avalonia" Version="0.0.0" />
 </Document>
