@@ -9,11 +9,11 @@ using VL.Skia;
 namespace VL.Avalonia.Controls
 {
     [ProcessNode]
-    public abstract class SkiaMediaControlWrapperBase<T> : ControlNodeBase<T>
+    public abstract class SkiaMediaControlNodeBase<T> : ControlNodeBase<T>
         where T : SkiaMediaControlBase, new()
     {
         [Fragment]
-        public SkiaMediaControlWrapperBase([Pin(Visibility = VL.Model.PinVisibility.Hidden)] NodeContext nodeContext) : base(nodeContext) { }
+        public SkiaMediaControlNodeBase([Pin(Visibility = VL.Model.PinVisibility.Hidden)] NodeContext nodeContext) : base(nodeContext) { }
 
         protected Optional<SizeMode> _mode;
 
@@ -57,10 +57,10 @@ namespace VL.Avalonia.Controls
     }
 
     [ProcessNode(Name = "SkiaImageControl")]
-    public partial class SkiaImageControlWrapper : SkiaMediaControlWrapperBase<SkiaImageControl>
+    public partial class SkiaImageControlNode : SkiaMediaControlNodeBase<SkiaImageControl>
     {
         [Fragment]
-        public SkiaImageControlWrapper([Pin(Visibility = VL.Model.PinVisibility.Hidden)] NodeContext nodeContext) : base(nodeContext) { }
+        public SkiaImageControlNode([Pin(Visibility = VL.Model.PinVisibility.Hidden)] NodeContext nodeContext) : base(nodeContext) { }
 
         protected Optional<SKImage> _image;
 
@@ -84,10 +84,10 @@ namespace VL.Avalonia.Controls
     }
 
     [ProcessNode(Name = "SkiaPictureControl")]
-    public partial class SkiaPictureControlWrapper : SkiaMediaControlWrapperBase<SkiaPictureControl>
+    public partial class SkiaPictureControlNode : SkiaMediaControlNodeBase<SkiaPictureControl>
     {
         [Fragment]
-        public SkiaPictureControlWrapper([Pin(Visibility = VL.Model.PinVisibility.Hidden)] NodeContext nodeContext) : base(nodeContext) { }
+        public SkiaPictureControlNode([Pin(Visibility = VL.Model.PinVisibility.Hidden)] NodeContext nodeContext) : base(nodeContext) { }
 
         protected Optional<SKPicture> _picture;
 
@@ -111,10 +111,10 @@ namespace VL.Avalonia.Controls
     }
 
     [ProcessNode(Name = "SkiaLayerControl")]
-    public partial class SkiaLayerControlWrapper : SkiaMediaControlWrapperBase<SkiaLayerControl>
+    public partial class SkiaLayerControlNode : SkiaMediaControlNodeBase<SkiaLayerControl>
     {
         [Fragment]
-        public SkiaLayerControlWrapper([Pin(Visibility = VL.Model.PinVisibility.Hidden)] NodeContext nodeContext) : base(nodeContext) { }
+        public SkiaLayerControlNode([Pin(Visibility = VL.Model.PinVisibility.Hidden)] NodeContext nodeContext) : base(nodeContext) { }
 
         protected Optional<ILayer> _layer;
 

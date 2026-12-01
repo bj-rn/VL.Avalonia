@@ -121,7 +121,7 @@ public class SkiaLayerControlTests
     public void Controls_draw_at_their_own_origin_not_at_their_parent_offset()
     {
         var layer = new RecordingLayer();
-        var node = new SkiaLayerControlWrapper(NoContext);
+        var node = new SkiaLayerControlNode(NoContext);
         node.SetLayer(new Optional<ILayer>(layer));
         node.SetLayerBounds(new RectangleF(0, 0, 10, 5));
         node.SetSizeMode(SizeMode.FitIn);
@@ -139,7 +139,7 @@ public class SkiaLayerControlTests
     [AvaloniaFact]
     public void Detaching_the_control_forgets_the_rendered_geometry()
     {
-        var node = new SkiaLayerControlWrapper(NoContext);
+        var node = new SkiaLayerControlNode(NoContext);
         node.SetLayer(new Optional<ILayer>(new RecordingLayer()));
         var window = Host(node.Output, 50, 30, 100, 50);
         RenderControl(node.Output, 50, 30);

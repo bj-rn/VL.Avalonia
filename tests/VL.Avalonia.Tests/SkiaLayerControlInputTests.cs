@@ -31,7 +31,7 @@ public class SkiaLayerControlInputTests
     private sealed class Fixture : IDisposable
     {
         public readonly RecordingLayer Layer = new();
-        public readonly SkiaLayerControlWrapper Node = new(NoContext);
+        public readonly SkiaLayerControlNode Node = new(NoContext);
         public readonly Window Window;
         // Per test: a contact left held on a shared device would leak into the next test.
         public readonly TouchDevice TouchDevice = new();
