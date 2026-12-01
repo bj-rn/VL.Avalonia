@@ -374,6 +374,8 @@ All 21 items were verified against the source. Real bugs were fixed one PR each,
 | 24 | Disposing a two-way binding writes the property's reset value (`null`) into the channel | Fixed (reverse subscription disposed first) | — | `BindingEngineTests` |
 | 25 | `TwoWayBinding` pushes control values the channel can't hold: a `Channel<TreeViewItem>` on an `object` SelectedItem pin (or a `(T)y` converter on TreeView (Advanced)) throws `InvalidCastException` on a plain-object selection, which kills the binding and surfaces in `ItemsReconciler` `InsertRange` | Fixed (value dropped, channel keeps its value) | — | `SelectedItemChannelTests` |
 | 26 | Clicking a tree item throws `InvalidCastException` when another expanded item's children are a typed list (TreeViewItem (Advanced), TreeView (Advanced), TreeDataTemplate children): `TreeView.TreeContainerFromItem` asks every list for the item and `AvaloniaList<T>`'s `IList.IndexOf/Contains/Remove` cast it to `T` | Fixed (`ItemsList<T>` doesn't find items of another type) | — | `ItemsListLookupTests`, `TreeDataTemplateNodeTests` |
+| 27 | `SkiaLayerControl`: drawn offset twice (parent-relative `Bounds`) and unclipped over sibling panes; layer `CallerInfo` gets surface-space `ViewportBounds` and a hard-coded `Scaling`; notifications forwarded with an unrelated `CallerInfo` (needed `CallerInfoHook`) | Fixed (Phase 1: local rect, clip, `SkiaLayerRenderInfo` snapshot used for render and notify, `PointToScreen` in host pixels; Caller Info pin removed) | — | `SkiaLayerControlTests`, `GammaTopLevelScreenPointTests` |
+
 
 Open follow-ups:
 

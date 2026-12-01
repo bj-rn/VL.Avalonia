@@ -65,6 +65,8 @@ namespace VL.Avalonia.Skia
                     if (Image.IsDisposed())
                         return;
 
+                    canvas.ClipRect(Bounds.ToSKRect());
+
                     var boundsRectangle = Bounds.FromRect();
                     var imageResolution = new Vector2(Image.Width, Image.Height);
 
@@ -115,6 +117,8 @@ namespace VL.Avalonia.Skia
 
                     if (Picture != null)
                     {
+                        canvas.ClipRect(Bounds.ToSKRect());
+
                         var boundsRectangle = Bounds.FromRect();
                         var pictureResolution = new Vector2(
                             Picture.CullRect.Width,
@@ -158,19 +162,24 @@ namespace VL.Avalonia.Skia
         public RectangleF? LayerBounds { get; }
         public float Scaling { get; }
 
+        private readonly Action<SkiaLayerRenderInfo>? _onRendered;
+
+        /// <param name="onRendered">Receives the geometry the layer is rendered with, in the canvas' device pixels.</param>
         public SkiaLayerDrawingOperation(
             ILayer? layer,
             RectangleF? layerBounds,
             Rect bounds,
             SizeMode mode,
             RectangleAnchor anchor,
-            float scaling
+            float scaling,
+            Action<SkiaLayerRenderInfo>? onRendered = null
         )
             : base(bounds, mode, anchor)
         {
             Layer = layer;
             LayerBounds = layerBounds;
             Scaling = scaling;
+            _onRendered = onRendered;
         }
 
         public override void Render(ImmediateDrawingContext context)
@@ -187,10 +196,13 @@ namespace VL.Avalonia.Skia
 
                     if (Layer != null)
                     {
+                        canvas.ClipRect(Bounds.ToSKRect());
+
                         var boundsRectangle = Bounds.FromRect();
                         RectangleF targetBounds = boundsRectangle;
 
                         var layerBounds = LayerBounds ?? Layer.Bounds;
+                        SKRect layerRect;
 
                         if (layerBounds.HasValue)
                         {
@@ -213,42 +225,32 @@ namespace VL.Avalonia.Skia
                             canvas.Translate(targetBounds.X, targetBounds.Y);
                             canvas.Scale(scaleX, scaleY);
                             canvas.Translate(-layerBounds.Value.X, -layerBounds.Value.Y);
+
+                            layerRect = layerBounds.Value.ToRect().ToSKRect();
                         }
                         else
                         {
-                            canvas.ClipRect(targetBounds.ToRect().ToSKRect());
                             // Assume generic layer draws at 0,0, so we move to target bounds
                             canvas.Translate(targetBounds.X, targetBounds.Y);
+
+                            layerRect = SKRect.Create(targetBounds.Width, targetBounds.Height);
                         }
 
                         // IMPORTANT: VL.Skia layers (specifically TransformUpstream) rely on CallerInfo.Transformation
-                        // to be the *current total* transformation (including Window/Avalonia transforms).
-                        var totalMatrix = canvas.TotalMatrix;
+                        // to be the *current total* transformation (including Window/Avalonia transforms),
+                        // and on ViewportBounds being in the same device pixels.
+                        var renderInfo = SkiaLayerRenderInfo.Create(canvas.TotalMatrix, layerRect, Scaling);
+                        _onRendered?.Invoke(renderInfo);
 
-                        var viewportW = layerBounds.HasValue
-                            ? layerBounds.Value.Width
-                            : targetBounds.Width;
-                        var viewportH = layerBounds.HasValue
-                            ? layerBounds.Value.Height
-                            : targetBounds.Height;
-
-                        var callerInfo = CallerInfo
-                            .InRenderer(
-                                viewportW,
-                                viewportH,
+                        var callerInfo = renderInfo.ApplyTo(
+                            CallerInfo.InRenderer(
+                                layerRect.Width,
+                                layerRect.Height,
                                 canvas,
-                                lease.GrContext
-                            // TODO:  Scaling
+                                lease.GrContext,
+                                Scaling
                             )
-                            .WithTransformation(totalMatrix);
-
-                        if (layerBounds.HasValue)
-                        {
-                            callerInfo = callerInfo with
-                            {
-                                ViewportBounds = layerBounds.Value.ToRect().ToSKRect(),
-                            };
-                        }
+                        );
 
                         Layer.Render(callerInfo);
                     }

@@ -1,4 +1,5 @@
-﻿using Avalonia.Controls;
+using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Media;
 using Avalonia.Rendering;
 using Avalonia.Threading;
@@ -35,7 +36,7 @@ namespace VL.Avalonia.Skia
             context.Custom(
                 new SkiaImageDrawingOperation(
                     Image,
-                    Bounds,
+                    new Rect(Bounds.Size),
                     Mode ?? SizeMode.AutoWidth,
                     Anchor ?? RectangleAnchor.Center
                 )
@@ -62,7 +63,7 @@ namespace VL.Avalonia.Skia
             context.Custom(
                 new SkiaPictureDrawingOperation(
                     Picture,
-                    Bounds,
+                    new Rect(Bounds.Size),
                     Mode ?? SizeMode.AutoWidth,
                     Anchor ?? RectangleAnchor.Center
                 )
@@ -74,6 +75,19 @@ namespace VL.Avalonia.Skia
     {
         private ILayer? layer;
         private RectangleF? layerBounds;
+        private SkiaLayerRenderInfo? renderInfo;
+        private readonly Action<SkiaLayerRenderInfo> onRendered;
+
+        public SkiaLayerControl()
+        {
+            onRendered = info => Volatile.Write(ref renderInfo, info);
+        }
+
+        /// <summary>
+        /// The geometry the layer was last rendered with, in device pixels of the Avalonia surface
+        /// (origin at the top level, including its render scaling). Null until rendered.
+        /// </summary>
+        public SkiaLayerRenderInfo? RenderInfo => Volatile.Read(ref renderInfo);
 
         public ILayer? Layer
         {
@@ -103,12 +117,19 @@ namespace VL.Avalonia.Skia
                 new SkiaLayerDrawingOperation(
                     Layer,
                     LayerBounds,
-                    Bounds,
+                    new Rect(Bounds.Size),
                     Mode ?? SizeMode.AutoWidth,
                     Anchor ?? RectangleAnchor.Center,
-                    (float)scaling
+                    (float)scaling,
+                    onRendered
                 )
             );
+        }
+
+        protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
+        {
+            base.OnDetachedFromVisualTree(e);
+            Volatile.Write(ref renderInfo, null);
         }
     }
 }

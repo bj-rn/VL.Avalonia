@@ -138,7 +138,7 @@ namespace VL.Avalonia.Controls
                 _notificationsSource = notificationsSource;
 
                 _notificationsSubscriptions = _notificationsSource.Value.Subscribe(notification =>
-                    _layer.Value?.Notify(notification, _callerInfo.Value ?? CallerInfo.Default)
+                    NotifyLayer(notification)
                 );
             }
             else
@@ -149,25 +149,35 @@ namespace VL.Avalonia.Controls
             }
         }
 
-        private Optional<CallerInfo> _callerInfo;
-
-        [Fragment(Order = PinOrder.Main)]
-        public void SetCallerInfo(
-            [Pin(Visibility = Model.PinVisibility.Optional)] Optional<CallerInfo> callerInfo
-        )
+        /// <summary>
+        /// Forwards a host notification (positions in the host's pixels) to the layer, with the geometry
+        /// the layer was last rendered with.
+        /// </summary>
+        internal bool NotifyLayer(INotification notification)
         {
-            if (callerInfo != _callerInfo)
-            {
-                if (callerInfo.HasValue)
-                {
-                    _callerInfo = callerInfo.Value;
-                }
-                else
-                {
-                    _callerInfo = default;
-                }
-                _callerInfo = callerInfo;
-            }
+            if (_layer.Value is not { } layer)
+                return false;
+
+            if (GetHostRenderInfo() is { } info)
+                return layer.Notify(notification, info.ApplyTo(CallerInfo.Default));
+
+            // Not rendered yet: there's no geometry to map positions into the layer's space.
+            return notification is not NotificationWithPosition
+                && layer.Notify(notification, CallerInfo.Default);
+        }
+
+        private SkiaLayerRenderInfo? GetHostRenderInfo()
+        {
+            if (
+                _output.RenderInfo is not { } info
+                || global::Avalonia.Controls.TopLevel.GetTopLevel(_output) is not { } topLevel
+            )
+                return null;
+
+            // The snapshot is relative to the Avalonia surface; the host places that surface at the
+            // top level's screen origin.
+            var origin = global::Avalonia.VisualExtensions.PointToScreen(topLevel, new global::Avalonia.Point());
+            return info.Translate(origin.X, origin.Y);
         }
 
         protected Optional<ILayer> _layer;
@@ -188,6 +198,11 @@ namespace VL.Avalonia.Controls
 
                 _layer = layer;
             }
+
+            // VL layers draw immediate mode and can change without a new reference, while Avalonia only
+            // re-renders invalidated controls.
+            if (_output.Layer != null)
+                _output.InvalidateVisual();
         }
 
         protected Optional<RectangleF> _layerBounds;

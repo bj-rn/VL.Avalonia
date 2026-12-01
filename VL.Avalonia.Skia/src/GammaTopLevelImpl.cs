@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
@@ -412,9 +412,13 @@ namespace VL.Avalonia.Skia
             // TODO
         }
 
-        public Point PointToClient(PixelPoint point) => point.ToPoint(_scaling);
+        // "Screen" is the host's pixel space, the one notifications arrive in. The top level sits at the
+        // render offset in it, matching what Notify subtracts.
+        private Point HostOrigin => CompensateRenderOffset ? _renderOffset : default;
 
-        public PixelPoint PointToScreen(Point point) => PixelPoint.FromPoint(point, _scaling);
+        public Point PointToClient(PixelPoint point) => (point.ToPoint(1) - HostOrigin) / _scaling;
+
+        public PixelPoint PointToScreen(Point point) => PixelPoint.FromPoint(point * _scaling + HostOrigin, 1);
 
         private readonly WinFormsCursorController _cursorController = new();
 
