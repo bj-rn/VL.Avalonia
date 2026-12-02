@@ -1,0 +1,316 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document xmlns:p="property" xmlns:r="reflection" Id="JY5hELhNLNrMLoqemyCyws" LanguageVersion="2025.7.4" Version="0.128">
+  <NugetDependency Id="Ot7vXDEqh1dN0UsIHsH4U7" Location="VL.CoreLib" Version="2025.7.4" />
+  <Patch Id="LPQUwJLLlOYLXskhc7Jdh3">
+    <Canvas Id="IHBvRxhWlXkM79FL00Nths" DefaultCategory="Main" CanvasType="FullCategory" />
+    <!--
+
+    ************************ Application ************************
+
+-->
+    <Node Name="Application" Bounds="100,100" Id="IULKTukfcXCOvaRcUheYBH">
+      <p:NodeReference>
+        <Choice Kind="ContainerDefinition" Name="Process" />
+        <CategoryReference Kind="Category" Name="Primitive" />
+      </p:NodeReference>
+      <Patch Id="HF6fS92S3RWMyGUwmrvLT3">
+        <Canvas Id="GPNhdAGD97CN2OOjwE2uya" CanvasType="Group">
+          <Node Bounds="462,720,145,19" Id="LRYgfMuZIsiPcKQbx2A4tX">
+            <p:NodeReference LastCategoryFullName="Graphics.Skia" LastDependency="VL.Skia.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="ProcessAppFlag" Name="Renderer" />
+            </p:NodeReference>
+            <Pin Id="EMAaVQMVNf2MIIhNQanTL4" Name="Node Context" Kind="InputPin" IsHidden="true" />
+            <Pin Id="IP7Iro64gNDNN8POA18lhR" Name="Bounds" Kind="InputPin" DefaultValue="827, 96, 684, 685" IsHidden="true" />
+            <Pin Id="OhUk0lcXRfZPS1pGZZQXFi" Name="Save Bounds" Kind="InputPin" IsHidden="true" />
+            <Pin Id="Crih6r1mjYkP4zxje5Ginm" Name="Bound to Document" Kind="InputPin" IsHidden="true" />
+            <Pin Id="EyUbJWQNM3mPPTWltTE2st" Name="Dialog If Document Changed" Kind="InputPin" IsHidden="true" />
+            <Pin Id="BFnV08nNYYRNxsebtiZZkM" Name="Always On Top" Kind="InputPin" IsHidden="true" />
+            <Pin Id="AIPYFPfNkoeO1lw9hMffLQ" Name="Extend Into Title Bar" Kind="InputPin" IsHidden="true" />
+            <Pin Id="M6faqG3yVBXL3Y6DctNIuZ" Name="Input" Kind="InputPin" />
+            <Pin Id="OnlY7pJYxdHOvfcPHZUOhU" Name="Title" Kind="InputPin" />
+            <Pin Id="TzLsWtBQ9s0OPLmPbOLnbh" Name="Title Bar Interaction Width" Kind="InputPin" IsHidden="true" />
+            <Pin Id="P2HKmBXloIULmSRi3upN8U" Name="Color" Kind="InputPin" />
+            <Pin Id="NNLsWi94W0ANq4QYsXFHg0" Name="Clear" Kind="InputPin" />
+            <Pin Id="Ub7cgeWTkHALOq6qAiDiER" Name="Space" Kind="InputPin" />
+            <Pin Id="LAgNEhIN11oMbLnVST5LjE" Name="Show Cursor" Kind="InputPin" />
+            <Pin Id="EOuan4OCxxTNDTIK6HJYXx" Name="VSync" Kind="InputPin" />
+            <Pin Id="B0KV9mP3lzkNpq4IrGd92y" Name="Commands" Kind="InputPin" IsHidden="true" />
+            <Pin Id="TNpEnIZii3yLBp4waZEE7M" Name="Enable Keyboard Shortcuts" Kind="InputPin" IsHidden="true" />
+            <Pin Id="KmQsrRiHU3jMzMfNuUW28B" Name="Enabled" Kind="InputPin" />
+            <Pin Id="IM1SOSeSIS9O6pwbpZYKia" Name="Form Bounds Notifications" Kind="OutputPin" IsHidden="true" />
+            <Pin Id="UIuKGZGWzKBQPqxGXpzzrt" Name="Form" Kind="OutputPin" />
+            <Pin Id="LVCVyIOVar8Nmdj6RdgUeq" Name="ClientBounds" Kind="OutputPin" />
+            <Pin Id="KnpRyZEGwKzOBYV3JmCV3d" Name="Render Time" Kind="OutputPin" />
+          </Node>
+          <Node Bounds="462,670,79,19" Id="IFlKEVZ0cOiL3r6ah33y8f">
+            <p:NodeReference LastCategoryFullName="Avalonia" LastDependency="VL.Skia.Avalonia.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="ProcessAppFlag" Name="AvaloniaLayer" />
+            </p:NodeReference>
+            <Pin Id="TqBUfCR0ZIEPhlU3xDheN6" Name="On Setup Application" Kind="InputPin" IsHidden="true" />
+            <Pin Id="MXQcpNhYZ1ZNUR7aInj5M3" Name="Content" Kind="InputPin" />
+            <Pin Id="U8X0y8xcRYKOArxsjTGMV7" Name="Requested Theme Variant" Kind="InputPin" />
+            <Pin Id="RIfFfNlICbNLof9hiZrdjK" Name="Output" Kind="StateOutputPin" />
+            <Pin Id="PK3gCVTwCC6M3rtIUm2KaP" Name="Scaling Factor" Kind="InputPin" DefaultValue="4" />
+            <Pin Id="KoBXb4FYyG2MJYz9EgoGmC" Name="Compensate Render Offset" Kind="InputPin" IsHidden="true" />
+          </Node>
+          <Node Bounds="536,619,69,19" Id="GywNa8jtXK9MpurCZg3Ult">
+            <p:NodeReference LastCategoryFullName="Avalonia.Themes.Variants" LastDependency="VL.Avalonia.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="DarkTheme" />
+            </p:NodeReference>
+            <Pin Id="O0yR6R3PNJLMrWTNIqzu45" Name="Dark Theme" Kind="OutputPin" />
+          </Node>
+          <Pad Id="VkYEDDAAHsfLNiWbvJ2QTg" Bounds="72,235,487,21" ShowValueBox="true" isIOBox="true" Value="https://docs.avaloniaui.net/controls/input/selectors/toggleswitch">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Link</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Pad Id="NtAxNJHMSRvN45o6uu46yZ" Bounds="72,12,242,50" ShowValueBox="true" isIOBox="true" Value="ToggleSwitch">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">24</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Pad Id="QbuUhWG8docPARgSTk6TgN" Bounds="72,65,363,170" ShowValueBox="true" isIOBox="true" Value="The ToggleSwitch control presents a sliding toggle that you can flip between on and off states. It behaves like a CheckBox but uses a track-and-thumb visual that feels natural on mobile and touch-first interfaces.&#xD;&#xA;&#xD;&#xA;Use ToggleSwitch when you need an immediate on/off setting, such as enabling dark mode or toggling notifications. For form fields where users select multiple options from a list, a CheckBox is usually a better fit.">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="311,380,77,19" Id="PbPVk39XncvOxaW0jbBIku">
+            <p:NodeReference LastCategoryFullName="Avalonia.Controls" LastDependency="VL.Avalonia.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="ProcessAppFlag" Name="ToggleSwitch" />
+            </p:NodeReference>
+            <Pin Id="MB2HB9kfsmBL8TTDeBzwub" Name="Node Context" Kind="InputPin" IsHidden="true" />
+            <Pin Id="VNKUY1l6HR1PlWpd4RVyuF" Name="Content" Kind="InputPin" />
+            <Pin Id="SsKQ5TSXW4TPLwqCWSxEj8" Name="Content Template" Kind="InputPin" IsHidden="true" />
+            <Pin Id="UfXTcl32pIbMinUUhp31B1" Name="On Content" Kind="InputPin" IsHidden="true" />
+            <Pin Id="DkQUe1ar0qgNCGaPF6eVRH" Name="Off Content" Kind="InputPin" IsHidden="true" />
+            <Pin Id="Fie681xn5AwOEfeV5DxMSJ" Name="On Content Template" Kind="InputPin" IsHidden="true" />
+            <Pin Id="JffyCKRY0DmNETiFkPYEQ3" Name="Off Content Template" Kind="InputPin" IsHidden="true" />
+            <Pin Id="QccEKZH7egTLewRzxk9E9s" Name="Style" Kind="InputPin" />
+            <Pin Id="OhYsNfyQYUSOFsVbqTLjZn" Name="Command Channel" Kind="InputPin" />
+            <Pin Id="OvSCnp9UGBlMBoI9f5Vxyu" Name="Hot Key" Kind="InputPin" IsHidden="true" />
+            <Pin Id="IFh5zuCnrNRMSSoCEeEgdj" Name="Is Default" Kind="InputPin" IsHidden="true" />
+            <Pin Id="TsqZxp4d8uCObY5sXv1oym" Name="Is Cancel" Kind="InputPin" IsHidden="true" />
+            <Pin Id="GsY0PZ9phfXNylIStQN2uj" Name="Is Checked Channel" Kind="InputPin" />
+            <Pin Id="RflDcaTrYYDQFCxy7ksqOi" Name="Output" Kind="OutputPin" />
+            <Pin Id="PeMgLH2BKs7OLVLriJPYO2" Name="Classes" Kind="InputPin" IsHidden="true" />
+            <Pin Id="V5ISmnfX3fQMQEfGtWtEcq" Name="Name" Kind="InputPin" IsHidden="true" />
+            <Pin Id="CFujX01jEVkQb95Z47uD3f" Name="Click Mode" Kind="InputPin" IsHidden="true" />
+            <Pin Id="GR6af48PXcaOVaBKDq3tlc" Name="Is Three State" Kind="InputPin" IsHidden="true" />
+            <Pin Id="L1VloQiamgmPpJnWGaGMkS" Name="Transitions" Kind="InputPin" IsHidden="true" />
+            <Pin Id="AJJsNbGuo9RMJzMaf80FCR" Name="Margin" Kind="InputPin" IsHidden="true" />
+            <Pin Id="FdPAZdUxObyQUPdeS8yGbh" Name="Horizontal Alignment" Kind="InputPin" IsHidden="true" />
+            <Pin Id="BiMfcCc9fbuOe4M6aYdDpE" Name="Vertical Alignment" Kind="InputPin" IsHidden="true" />
+            <Pin Id="RaF6h7FjcLZNqaF7vPAUm9" Name="Horizontal Content Alignment" Kind="InputPin" IsHidden="true" />
+            <Pin Id="PcC2mW6ZbmQO4JHegccjLL" Name="Vertical Content Alignment" Kind="InputPin" IsHidden="true" />
+            <Pin Id="AJYEL04DqtXOU1wgom6OY1" Name="Focus Adorner" Kind="InputPin" IsHidden="true" />
+            <Pin Id="FSiCmQ1WoStNailNlaB2Of" Name="Context Menu" Kind="InputPin" IsHidden="true" />
+            <Pin Id="PoOqJOGpUWTPFMFRhAvXbO" Name="Context Flyout" Kind="InputPin" IsHidden="true" />
+            <Pin Id="GeJ1FvwQ65vN76RHKBbylx" Name="Control Template" Kind="InputPin" IsHidden="true" />
+            <Pin Id="S9lVwe7BFLkOnJk6e62iHD" Name="Flyout" Kind="InputPin" IsHidden="true" />
+            <Pin Id="Gl9BcPy37mfL1IEHgT1yW9" Name="Render Transform" Kind="InputPin" IsHidden="true" />
+            <Pin Id="QycsqXtEmOCPrJdsIL06eP" Name="Is Visible" Kind="InputPin" IsHidden="true" />
+            <Pin Id="S7z5bZNEHzDLKGOpCcC3PU" Name="Effect" Kind="InputPin" IsHidden="true" />
+            <Pin Id="DDb2bHtvaK2MUmVaimvMpc" Name="Focusable" Kind="InputPin" IsHidden="true" />
+            <Pin Id="Af6pz2rmSQiMrWnDgake0K" Name="Cursor" Kind="InputPin" IsHidden="true" />
+            <Pin Id="HcJ90jZXiLePnVQE8JOxDs" Name="Is Enabled" Kind="InputPin" IsHidden="true" />
+          </Node>
+          <Node Bounds="486,360,105,19" Id="FYwdll4TySYMF1QjfN1lrj">
+            <p:NodeReference LastCategoryFullName="Avalonia.Controls" LastDependency="VL.Avalonia.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="ProcessAppFlag" Name="ToggleSwitch" />
+            </p:NodeReference>
+            <Pin Id="DTJ1ubyC5DAOA4ZBzj97Gq" Name="Node Context" Kind="InputPin" IsHidden="true" />
+            <Pin Id="BHFsIGc6zJfOINftXFU2SC" Name="Content" Kind="InputPin" />
+            <Pin Id="V5DQsAz5153NjVC66hcdWh" Name="Content Template" Kind="InputPin" IsHidden="true" />
+            <Pin Id="VpiYI6XhoOWPe93I0OALcg" Name="On Content" Kind="InputPin" />
+            <Pin Id="LgPZnccS0GWPqvQaWa6nuQ" Name="Off Content" Kind="InputPin" />
+            <Pin Id="R1tcSlmVJW4OsvbiON27tT" Name="On Content Template" Kind="InputPin" IsHidden="true" />
+            <Pin Id="BehYQQA1fKHLRBUqLRAzOz" Name="Off Content Template" Kind="InputPin" IsHidden="true" />
+            <Pin Id="Cwjo9AutTqbLRpuHfzC9Gp" Name="Style" Kind="InputPin" />
+            <Pin Id="RSajCD4AyWJLmAzoxyw2kG" Name="Command Channel" Kind="InputPin" />
+            <Pin Id="F6IEu84qZj3OimwMfpHj2c" Name="Hot Key" Kind="InputPin" IsHidden="true" />
+            <Pin Id="NOCOb0oUuKHMLvnBN9bxeB" Name="Is Default" Kind="InputPin" IsHidden="true" />
+            <Pin Id="LlKfYAjDRemNcvbkoJazSl" Name="Is Cancel" Kind="InputPin" IsHidden="true" />
+            <Pin Id="B2wmx5gbFtELnn7mGNy2G5" Name="Is Checked Channel" Kind="InputPin" />
+            <Pin Id="KO5a7JdAKHDMPn8RminCGT" Name="Output" Kind="OutputPin" />
+            <Pin Id="Tg84LzUiTJ6K9ooZTTqSmt" Name="Classes" Kind="InputPin" IsHidden="true" />
+            <Pin Id="KMJCPhiVbcCNMScvgWGpsI" Name="Name" Kind="InputPin" IsHidden="true" />
+            <Pin Id="IlTKxgpey4KOHutvBYoG5T" Name="Click Mode" Kind="InputPin" IsHidden="true" />
+            <Pin Id="MJo2YftYbK6PffYJbn1fXE" Name="Is Three State" Kind="InputPin" IsHidden="true" />
+            <Pin Id="MCUpjA2WIdzNU8M0FB50hj" Name="Transitions" Kind="InputPin" IsHidden="true" />
+            <Pin Id="K7ctgAAKF1oPLl5xtLSy4n" Name="Margin" Kind="InputPin" IsHidden="true" />
+            <Pin Id="QGA1BR9dtpcMCY7inxmZby" Name="Horizontal Alignment" Kind="InputPin" IsHidden="true" />
+            <Pin Id="GaEfWT5Ni1dPptVWBTuQ7C" Name="Vertical Alignment" Kind="InputPin" IsHidden="true" />
+            <Pin Id="UIOT7vHbQMiLkDMBkZf7bq" Name="Horizontal Content Alignment" Kind="InputPin" IsHidden="true" />
+            <Pin Id="DuTjLuFuPn8MR0bl3mL0MJ" Name="Vertical Content Alignment" Kind="InputPin" IsHidden="true" />
+            <Pin Id="OwxXFbqNi6eM2qt6F2VJFl" Name="Focus Adorner" Kind="InputPin" IsHidden="true" />
+            <Pin Id="EzyJKNkrLYFPbtFPYD9eVf" Name="Context Menu" Kind="InputPin" IsHidden="true" />
+            <Pin Id="AKG1G1KQb7NL8YX7PSUvMp" Name="Context Flyout" Kind="InputPin" IsHidden="true" />
+            <Pin Id="Pn6LybkPqqQM7z5iVNaape" Name="Control Template" Kind="InputPin" IsHidden="true" />
+            <Pin Id="H5viWciUtpmNxsVUEnS4Ki" Name="Flyout" Kind="InputPin" IsHidden="true" />
+            <Pin Id="NCsRB75mvwpOvCbdrbSsWF" Name="Render Transform" Kind="InputPin" IsHidden="true" />
+            <Pin Id="DIswK1BDgctMX44V9qUzPt" Name="Is Visible" Kind="InputPin" IsHidden="true" />
+            <Pin Id="I2oUioEl8bwMGQKnUHbeCy" Name="Effect" Kind="InputPin" IsHidden="true" />
+            <Pin Id="LCzCCMCa0uCNdhXYrOI02J" Name="Focusable" Kind="InputPin" IsHidden="true" />
+            <Pin Id="VxKxtZ3k67mNHOBpgDW63W" Name="Cursor" Kind="InputPin" IsHidden="true" />
+            <Pin Id="D12x3AqUTPYMg612Pz99v7" Name="Is Enabled" Kind="InputPin" IsHidden="true" />
+          </Node>
+          <Node Bounds="466,490,85,19" Id="Uo2CDEURvriN8oPD4nPUKt">
+            <p:NodeReference LastCategoryFullName="Avalonia.Controls" LastDependency="VL.Avalonia.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="ProcessAppFlag" Name="StackPanel" />
+            </p:NodeReference>
+            <Pin Id="PFfQVVmVFHtLMPaKOXSFru" Name="Node Context" Kind="InputPin" IsHidden="true" />
+            <Pin Id="MSSaDd2LaLPNKvoPKlo0FB" Name="Children" Kind="InputPin" />
+            <Pin Id="AEytobECODDQW6jTcLS7Ph" Name="Children 2" Kind="InputPin" />
+            <Pin Id="FL0VJ4Nq36eL43q7HkIQco" Name="Style" Kind="InputPin" />
+            <Pin Id="M5f6iWCnmpUN9BE9B3ZhEx" Name="Output" Kind="OutputPin" />
+            <Pin Id="FZKb5dOyh7IOc1hjgJIzRQ" Name="Classes" Kind="InputPin" IsHidden="true" />
+            <Pin Id="S2hj9IY1hNJQJJiIRDTu0U" Name="Name" Kind="InputPin" IsHidden="true" />
+            <Pin Id="SGAoqPYEE6lPCgRDaszwmv" Name="Background" Kind="InputPin" IsHidden="true" />
+            <Pin Id="Lwek4CFLEjGLn4W3Z2VsLc" Name="Spacing" Kind="InputPin" DefaultValue="16" />
+            <Pin Id="M5rC5gxSS62PIb4Xk4WDau" Name="Orientation" Kind="InputPin" DefaultValue="Vertical" />
+            <Pin Id="JwSWLjK1EcfO2p8wDRu7KO" Name="Are Horizontal Snap Points Regular" Kind="InputPin" IsHidden="true" />
+            <Pin Id="Do39Pp317vXOYFjEjVRECi" Name="Are Vertical Snap Points Regular" Kind="InputPin" IsHidden="true" />
+            <Pin Id="PA86vakrLLGNl4pRuZ5PkO" Name="Transitions" Kind="InputPin" IsHidden="true" />
+            <Pin Id="LoYuiSrjBi3LXOHOfsxMOA" Name="Margin" Kind="InputPin" IsHidden="true" />
+            <Pin Id="IZNUgw7PFpUNdY0YLVfn2y" Name="Horizontal Alignment" Kind="InputPin" IsHidden="true" />
+            <Pin Id="TnxxO0rqNVaOQu9L7ExOfb" Name="Vertical Alignment" Kind="InputPin" IsHidden="true" />
+            <Pin Id="AcS2VOwJTsdPRJVaHddkKQ" Name="Focus Adorner" Kind="InputPin" IsHidden="true" />
+            <Pin Id="JXIinfCUVOwNpnrbFcNg9J" Name="Context Menu" Kind="InputPin" IsHidden="true" />
+            <Pin Id="TuxUS7WuormLf6PVO1aE3U" Name="Context Flyout" Kind="InputPin" IsHidden="true" />
+            <Pin Id="MFAKmZMC8iPOQINRrNIQg0" Name="Render Transform" Kind="InputPin" IsHidden="true" />
+            <Pin Id="TWcsP8InOSqP2oNMAetdKV" Name="Is Visible" Kind="InputPin" IsHidden="true" />
+            <Pin Id="V3G8B9ahSXyMXNZRw09n5T" Name="Effect" Kind="InputPin" IsHidden="true" />
+            <Pin Id="KSB8sx2feKVLUvdH3lQEWv" Name="Focusable" Kind="InputPin" IsHidden="true" />
+            <Pin Id="I1GXQfhPnnCNHh68ZpXLGN" Name="Cursor" Kind="InputPin" IsHidden="true" />
+            <Pin Id="TzJ52DueNvbMQPZg3n2yBK" Name="Is Enabled" Kind="InputPin" IsHidden="true" />
+          </Node>
+          <Node Bounds="466,570,65,19" Id="NMJxxb58ZP5OBtIQ7KTvHP">
+            <p:NodeReference LastCategoryFullName="Avalonia.Controls" LastDependency="VL.Avalonia.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <CategoryReference Kind="Category" Name="Controls" NeedsToBeDirectParent="true">
+                <p:OuterCategoryReference Kind="Category" Name="Avalonia" NeedsToBeDirectParent="true" />
+              </CategoryReference>
+              <Choice Kind="ProcessAppFlag" Name="Grid" />
+            </p:NodeReference>
+            <Pin Id="QYFXnwO1gy5L9tjP5BTckp" Name="Node Context" Kind="InputPin" IsHidden="true" />
+            <Pin Id="MShWZnLGyGwOFCqyvzLJCu" Name="Children" Kind="InputPin" />
+            <Pin Id="HIwkZ5WozmBPjePs9xoEZj" Name="Style" Kind="InputPin" />
+            <Pin Id="M93yQ2KgQAsPZZr1kcLkgE" Name="Column Definitions" Kind="InputPin" />
+            <Pin Id="BnIV3JcHOikLbcNatQTY2L" Name="Row Definitions" Kind="InputPin" />
+            <Pin Id="FuybLUFB0KIQFF9PZjjf8I" Name="Output" Kind="OutputPin" />
+            <Pin Id="HsVZF6kS2ZrMRotoY6R8am" Name="Classes" Kind="InputPin" IsHidden="true" />
+            <Pin Id="SUrgTPXcFHNLuwU9hTPqvw" Name="Name" Kind="InputPin" IsHidden="true" />
+            <Pin Id="KG5E0BLprFjNXsIM2YHAj5" Name="Background" Kind="InputPin" IsHidden="true" />
+            <Pin Id="E1lDqCSUMgSLlb60nKXsQB" Name="Transitions" Kind="InputPin" IsHidden="true" />
+            <Pin Id="FrHLusNPpDUNHlGeiBYS3O" Name="Margin" Kind="InputPin" IsHidden="true" />
+            <Pin Id="H6MgcPZeoQIM6SBtcbLzz8" Name="Horizontal Alignment" Kind="InputPin" IsHidden="true" />
+            <Pin Id="CEsyAvjVe2NLwxBCkGDL2L" Name="Vertical Alignment" Kind="InputPin" IsHidden="true" />
+            <Pin Id="JNpUgCHy54tPnAxCxAsByM" Name="Focus Adorner" Kind="InputPin" IsHidden="true" />
+            <Pin Id="RmpuKeRSbwAQZJSFt9eHuc" Name="Context Menu" Kind="InputPin" IsHidden="true" />
+            <Pin Id="KNvk6YgZilSQDc7iFna6fI" Name="Context Flyout" Kind="InputPin" IsHidden="true" />
+            <Pin Id="LF7qLlfxIfdNBRRdv36gjd" Name="Show Grid Lines" Kind="InputPin" IsHidden="true" />
+            <Pin Id="JpH7wrVTOd5MnJjpM7ACLL" Name="Render Transform" Kind="InputPin" IsHidden="true" />
+            <Pin Id="Og2ZZEwtdYqMpbvo4zVgb8" Name="Is Visible" Kind="InputPin" IsHidden="true" />
+            <Pin Id="HFtSeHtisRdM7HZoK1Qkfc" Name="Effect" Kind="InputPin" IsHidden="true" />
+            <Pin Id="U1Ba8GujPc4QN0ZbHgt79D" Name="Focusable" Kind="InputPin" IsHidden="true" />
+            <Pin Id="UZs14ej8yF9QKv1XPdXlaG" Name="Cursor" Kind="InputPin" IsHidden="true" />
+            <Pin Id="DZ6ZgMBIhcsLP21WU4k5EC" Name="Is Enabled" Kind="InputPin" IsHidden="true" />
+          </Node>
+          <Node Bounds="623,511,111,19" Id="Vb8fVZI9oSaQBuCDuEeI6s">
+            <p:NodeReference LastCategoryFullName="Avalonia.Styles" LastDependency="VL.Avalonia.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <CategoryReference Kind="Category" Name="Styles" NeedsToBeDirectParent="true">
+                <p:OuterCategoryReference Kind="Category" Name="Avalonia" NeedsToBeDirectParent="true" />
+              </CategoryReference>
+              <Choice Kind="ProcessAppFlag" Name="SetVerticalAlignment" />
+            </p:NodeReference>
+            <Pin Id="AyErDQSMeslL2pctMljkd6" Name="Input" Kind="InputPin" />
+            <Pin Id="GYnIGiX4Z9oMoV5DGhjUxl" Name="Value" Kind="InputPin" DefaultValue="Center" />
+            <Pin Id="CuPx1MDn5uKMvYPLJZtOYG" Name="Output" Kind="OutputPin" />
+          </Node>
+          <Node Bounds="623,460,124,19" Id="C93WZUDdzexN7spggOVmJY">
+            <p:NodeReference LastCategoryFullName="Avalonia.Styles" LastDependency="VL.Avalonia.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <CategoryReference Kind="Category" Name="Styles" NeedsToBeDirectParent="true">
+                <p:OuterCategoryReference Kind="Category" Name="Avalonia" NeedsToBeDirectParent="true" />
+              </CategoryReference>
+              <Choice Kind="ProcessAppFlag" Name="SetHorizontalAlignment" />
+            </p:NodeReference>
+            <Pin Id="JdUGF6zguWJNSOVxGUPulZ" Name="Input" Kind="InputPin" />
+            <Pin Id="HUkHjwWyEyIQCWY0eqBBvQ" Name="Value" Kind="InputPin" DefaultValue="Center" />
+            <Pin Id="RiEW7GDcG1JOZLdHUCdFFw" Name="Output" Kind="OutputPin" />
+          </Node>
+          <Pad Id="EqYk9Zd1Fk2N6vznTEcFtw" Comment="Content" Bounds="488,281,51,15" ShowValueBox="true" isIOBox="true" Value="Party 🎉">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="ImmutableTypeFlag" Name="String" />
+            </p:TypeAnnotation>
+          </Pad>
+          <Pad Id="VixEghcT2ekP5kq6opXxuV" Comment="On Content" Bounds="508,311,75,15" ShowValueBox="true" isIOBox="true" Value="Started ">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="ImmutableTypeFlag" Name="String" />
+            </p:TypeAnnotation>
+          </Pad>
+          <Pad Id="TBw4q6VT3rHNzKmnvWVtaQ" Comment="On Content" Bounds="528,340,75,15" ShowValueBox="true" isIOBox="true" Value="Stopped">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="ImmutableTypeFlag" Name="String" />
+            </p:TypeAnnotation>
+          </Pad>
+          <Node Bounds="383,291,53,19" Id="Nh45kBhuz3pLOJa2hNGQAf">
+            <p:NodeReference LastCategoryFullName="Reactive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <CategoryReference Kind="Category" Name="Reactive" NeedsToBeDirectParent="true" />
+              <Choice Kind="ProcessAppFlag" Name="Channel" />
+            </p:NodeReference>
+            <Pin Id="CMyta8AxqsHLPqFkxjW02A" Name="Node Context" Kind="InputPin" IsHidden="true" />
+            <Pin Id="UuVcykxxHjnNUIFGMDsQW6" Name="Initial Value" Kind="InputPin" IsHidden="true" />
+            <Pin Id="FvOIbz0fnIUPCkFxlB5tqh" Name="Value" Kind="InputPin" />
+            <Pin Id="PMrG51KjpzfLXFMbH6M9yH" Name="Output" Kind="OutputPin" />
+            <Pin Id="AnwrrEIRhtiMEOPyBBLxda" Name="Value" Kind="OutputPin" />
+            <Pin Id="LfnES1SvWiyM8fGQC5cLWk" Name="Author" Kind="InputPin" IsHidden="true" />
+          </Node>
+          <Pad Id="DkCtbHDgEXaQVms1RKmYnr" Comment="" Bounds="102,440,190,132" ShowValueBox="true" isIOBox="true" />
+        </Canvas>
+        <Patch Id="E4nQOcIT0zvOYgkhprkSgE" Name="Create" />
+        <Patch Id="Gt5OjD78KcqMMXj2SHrzkR" Name="Update" />
+        <ProcessDefinition Id="TCCjnmNcwyDMUjhDAVy6VD">
+          <Fragment Id="I0A0EFuOXx9LY9jz0fXI25" Patch="E4nQOcIT0zvOYgkhprkSgE" Enabled="true" />
+          <Fragment Id="Fnybk3Yqd1tPNfrZtxw3Nh" Patch="Gt5OjD78KcqMMXj2SHrzkR" Enabled="true" />
+        </ProcessDefinition>
+        <Link Id="BBHlz71MdAELzrtJYjHyzq" Ids="O0yR6R3PNJLMrWTNIqzu45,U8X0y8xcRYKOArxsjTGMV7" />
+        <Link Id="SSir6pasIc9M2PxfZmIcQq" Ids="RIfFfNlICbNLof9hiZrdjK,M6faqG3yVBXL3Y6DctNIuZ" />
+        <Link Id="HdNZ8Th41xjLeTHHTG7umw" Ids="M5f6iWCnmpUN9BE9B3ZhEx,MShWZnLGyGwOFCqyvzLJCu" />
+        <Link Id="DiBn8pwj8U7OcNcJGh6JLc" Ids="FuybLUFB0KIQFF9PZjjf8I,MXQcpNhYZ1ZNUR7aInj5M3" />
+        <Link Id="F1IWULi7AvCP7R0JUdNtYs" Ids="CuPx1MDn5uKMvYPLJZtOYG,HIwkZ5WozmBPjePs9xoEZj" />
+        <Link Id="QU6yEsdFX87LX3zJPKlxUB" Ids="RiEW7GDcG1JOZLdHUCdFFw,AyErDQSMeslL2pctMljkd6" />
+        <Link Id="ETr9DXWvgvkMaJ7txw5Jhf" Ids="KO5a7JdAKHDMPn8RminCGT,AEytobECODDQW6jTcLS7Ph" />
+        <Link Id="CD6frpQMJzPPvbN71aRe14" Ids="RflDcaTrYYDQFCxy7ksqOi,MSSaDd2LaLPNKvoPKlo0FB" />
+        <Link Id="MzZbnxcgdUgO3Vf8wK9o1g" Ids="EqYk9Zd1Fk2N6vznTEcFtw,BHFsIGc6zJfOINftXFU2SC" />
+        <Link Id="C2GxUK8rplBNgr2Tbcifrz" Ids="VixEghcT2ekP5kq6opXxuV,VpiYI6XhoOWPe93I0OALcg" />
+        <Link Id="QvhjwLika4pPZyam0QtlHl" Ids="TBw4q6VT3rHNzKmnvWVtaQ,LgPZnccS0GWPqvQaWa6nuQ" />
+        <Link Id="ObM4ZXqQuplOPia4FO80sX" Ids="PMrG51KjpzfLXFMbH6M9yH,GsY0PZ9phfXNylIStQN2uj" />
+        <Link Id="BRAaMcXMfmAM2Gaq8jhdPe" Ids="PMrG51KjpzfLXFMbH6M9yH,DkCtbHDgEXaQVms1RKmYnr" />
+      </Patch>
+    </Node>
+  </Patch>
+  <NugetDependency Id="HF5XBGKJyIxO2f8Jk3IKOc" Location="VL.Skia" Version="2025.7.4" />
+  <NugetDependency Id="E6pDWWk4kMXNaTPH7M7Mur" Location="VL.Avalonia.Skia" Version="0.0.0" />
+  <NugetDependency Id="Mxm6h5qpwdOMsjVxhVzJ6D" Location="VL.Avalonia" Version="0.0.0" />
+</Document>
